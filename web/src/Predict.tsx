@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Ball, GameState } from "../../shared/cricket.ts";
-import { BUCKETS, nextOver, type Bucket, type LeaderboardRow, type Prediction } from "../../shared/predictions.ts";
+import { BUCKETS, nextOver, startedOver, type Bucket, type LeaderboardRow, type Prediction } from "../../shared/predictions.ts";
 import { api, type User } from "./api.ts";
 
 type Props = { state: GameState; last: Ball | undefined; user: User | null; leaderboard: LeaderboardRow[] | null; onLogin: () => void };
@@ -10,6 +10,8 @@ export function Predict({ state, last, user, leaderboard, onLogin }: Props) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const open = nextOver(state, last);
+  const current = startedOver(state, last);
+  const currentDone = last?.legal && last.ball === 6;
   const chosen = open && mine.find((p) => p.game === state.game && p.innings === open.innings && p.over === open.over);
 
   // A new leaderboard means an over was scored, so our own points may have changed too.
@@ -41,6 +43,7 @@ export function Predict({ state, last, user, leaderboard, onLogin }: Props) {
       <section className="card predict">
         {open ? (
           <>
+            {current > 0 && <p className="hint">Over {current} {currentDone ? "just ended" : "is on now"}.</p>}
             <h3 id="predict-title">How many runs in over {open.over}{open.innings === 2 && state.innings.length === 1 && " of the second innings"}?</h3>
             <div className="buckets" role="group" aria-labelledby="predict-title">
               {BUCKETS.map((bucket) => (

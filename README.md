@@ -4,6 +4,15 @@ A live cricket match centre: ball-by-ball scores that update for every fan at on
 
 Built for India AI Open, Round 2 (Full Stack Developer, Build).
 
+**Live:** https://krikbuzz-live-rleq.onrender.com
+
+**Test logins**
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | `admin@krikbuzz.test` | `admin@123` |
+| Fan | Use "Create an account" in the app; no email check | |
+
 ## Run it
 
 Needs Node 22 or newer. No database to install: without `DATABASE_URL` it uses an embedded Postgres saved in `.data/`.
@@ -22,7 +31,7 @@ To work on the screens, run `npm run dev` and `npm run dev:web` in two terminals
 ```sh
 npm run typecheck
 npm test
-npx tsx scripts/loadtest.ts https://your-app.example   # 50 fans for 30 seconds, then reconnect replay
+npx tsx scripts/loadtest.ts https://krikbuzz-live-rleq.onrender.com   # 50 fans for 30 seconds, then reconnect replay
 ```
 
 ## Put it online
@@ -35,16 +44,14 @@ npx tsx scripts/loadtest.ts https://your-app.example   # 50 fans for 30 seconds,
 |---|---|
 | M1 Sign up, log in, fan and admin roles | Done |
 | M2 Live feed and scoreboard | Done |
-| M3 Realtime and reconnect replay | Done; 50-fan check passes locally, not yet run on a live link |
+| M3 Realtime and reconnect replay | Done; 50-fan check passes on the live link (26 Dec: no ball missed, slowest 379 ms) |
 | M4 Predictions and leaderboard | Done |
-| M5 Fan chat, rate limit, moderation | Done; AI moderation tested with a stand-in, not yet with a real AI key |
-| M6 AI commentary and "Ask the match" | Done; tested with a stand-in, not yet with a real AI key |
+| M5 Fan chat, rate limit, moderation | Done; checked live with real AI, in English and Hinglish |
+| M6 AI commentary and "Ask the match" | Done; checked live with real AI |
 | M7 Mobile UI, loading, empty and error states | Done |
 | G1 Two hub servers with Redis | Not built |
 | G2 Innings summary | Not built |
 | Bonus: installable app with an offline scorecard | Done |
-
-Test logins: to be added with the live link.
 
 ## API
 
@@ -69,4 +76,4 @@ Test logins: to be added with the live link.
 | Date | Tool | Used for | How it was checked |
 |---|---|---|---|
 | 22 Dec 2026 | Claude Code | Wrote the first version of the scoring rules, simulator, API, WebSocket hub, web screens, tests and docs | Automated tests, type check, and a browser check of the live feed, reconnect and login |
-| 26 Dec 2026 | Claude Code | Wrote predictions, chat, moderation, commentary, "Ask the match", offline mode and the load test | Automated tests, a 50-fan load test, and a browser check of every screen |
+| 26 Dec 2026 | Claude Code | Wrote predictions, chat, moderation, commentary, "Ask the match", offline mode and the load test | Automated tests, a 50-fan load test, a browser check of every screen, and a feature check on the live link |

@@ -1,0 +1,115 @@
+/* The look comes from a paper scorebook: ruled lines, ink, and red for wickets. */
+:root {
+  --paper: #eef4ee;
+  --sheet: #fbfdfa;
+  --ink: #12302a;
+  --soft: #4d665f;
+  --rule: #c3d3c8;
+  --board: #143d33;
+  --chalk: #f3f8ef;
+  --chalk-soft: #b9d0c4;
+  --red: #b3261e;
+  --gold: #f2c14e;
+  --numbers: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font: 400 16px/1.4 Barlow, system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100dvh; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; min-height: 44px; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; box-shadow: 0 0 0 2px var(--ink); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.top, main { max-width: 680px; margin-inline: auto; padding-inline: 16px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 8px; }
+.top h1 { font: 600 1.5rem/1 var(--numbers); }
+.top h1 span { color: var(--red); }
+.top button { background: none; border: 1px solid var(--ink); border-radius: 6px; padding: 0 14px; white-space: nowrap; }
+.who { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.who span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.board { background: var(--board); color: var(--chalk); border-radius: 10px; padding: 14px 16px; }
+.board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.board h2 { font-size: 1rem; font-weight: 600; }
+.connection { font-size: .875rem; white-space: nowrap; }
+.connection::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--gold); }
+.connection.live::before { background: #6fdc8c; }
+.score { display: flex; align-items: flex-end; gap: 12px; margin-top: 10px; font-family: var(--numbers); font-weight: 600; font-variant-numeric: tabular-nums; }
+.score .team { font-size: 1.5rem; line-height: 1.3; color: var(--chalk-soft); }
+.score strong { font-size: clamp(3.75rem, 20vw, 5.5rem); line-height: .85; }
+.score i { font-style: normal; color: var(--chalk-soft); margin-inline: .04em; }
+.score dl { margin-left: auto; display: flex; gap: 16px; text-align: right; }
+.score dt { font: 400 .8125rem/1.2 Barlow, sans-serif; color: var(--chalk-soft); }
+.score dd { font-size: 1.5rem; line-height: 1.2; }
+.situation { margin-top: 12px; }
+.over { list-style: none; padding: 0; margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; min-height: 34px; }
+.mark { display: inline-grid; place-items: center; min-width: 34px; height: 34px; padding-inline: 5px; border: 1.5px solid currentColor; border-radius: 17px; font: 600 1.125rem/1 var(--numbers); }
+.mark.boundary { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.mark.wicket { background: var(--red); border-color: var(--red); color: #fff; }
+.players { margin-top: 12px; border-top: 1px solid #3b6558; padding-top: 8px; }
+.players p { display: flex; justify-content: space-between; gap: 12px; padding-block: 2px; font-variant-numeric: tabular-nums; }
+.players abbr { text-decoration: none; color: var(--gold); margin-left: 3px; }
+.players .bowling { color: var(--chalk-soft); }
+
+.switch { display: flex; margin-block: 14px 4px; border-bottom: 1px solid var(--rule); }
+.switch button { flex: 1; background: none; border: 0; border-bottom: 3px solid transparent; color: var(--soft); }
+.switch [aria-pressed="true"] { border-color: var(--red); color: var(--ink); font-weight: 600; }
+
+.feed { list-style: none; padding: 0; }
+.feed li { display: grid; grid-template-columns: 2.25rem auto 1fr auto; align-items: center; gap: 10px; padding-block: 9px; border-bottom: 1px solid var(--rule); }
+.feed .is-wicket b { color: var(--red); }
+.feed p span { display: block; font-size: .875rem; color: var(--soft); }
+.when, .total { font: 600 1.0625rem/1 var(--numbers); font-variant-numeric: tabular-nums; color: var(--soft); white-space: nowrap; }
+
+.card { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; margin-top: 14px; padding: 12px 14px; }
+.card h3 { display: flex; justify-content: space-between; gap: 12px; font-size: 1.0625rem; }
+.card h3 span { font-family: var(--numbers); font-size: 1.25rem; white-space: nowrap; }
+.card table { width: 100%; border-collapse: collapse; margin-top: 10px; font-variant-numeric: tabular-nums; }
+.card th { text-align: left; font-weight: 400; }
+.card thead th { font-size: .8125rem; color: var(--soft); }
+.card td, .card thead th:not(:first-child) { text-align: right; width: 2.5rem; }
+.card tr > * { padding-block: 6px; border-bottom: 1px solid var(--rule); }
+.card tbody tr:last-child > * { border-bottom: 0; }
+.card th small { display: block; color: var(--soft); }
+
+.notice { text-align: center; padding-block: 48px; }
+.notice > * + * { margin-top: 12px; }
+.primary { background: var(--board); color: var(--chalk); border: 0; border-radius: 6px; padding: 0 20px; font-weight: 600; }
+.primary:disabled { opacity: .6; }
+.skeleton { background: #dbe7dd; border-radius: 10px; animation: wait 1.2s ease-in-out infinite alternate; }
+.board-skeleton { height: 290px; }
+.row-skeleton { height: 44px; margin-top: 12px; }
+@keyframes wait { to { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+
+.auth { margin: auto; width: min(400px, calc(100vw - 32px)); border: 0; border-radius: 10px; padding: 20px; background: var(--sheet); color: var(--ink); }
+.auth::backdrop { background: rgb(18 48 42 / .6); }
+.auth form { display: grid; gap: 12px; }
+.auth label { display: grid; gap: 4px; font-weight: 600; }
+.auth input { height: 46px; padding-inline: 12px; border: 1px solid var(--soft); border-radius: 6px; background: #fff; font-weight: 400; }
+.auth small { font-weight: 400; color: var(--soft); }
+.form-error { color: var(--red); }
+.form-error:empty { display: none; }
+.link { background: none; border: 0; text-decoration: underline; }
+
+.hint { color: var(--soft); font-size: .9375rem; }
+.card > * + * { margin-top: 10px; }
+.card > .form-error:empty { display: none; }
+.card .me > * { background: #fdf3d6; }
+.buckets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.buckets button { min-height: 60px; background: none; border: 1.5px solid var(--ink); border-radius: 8px; font: 600 1.5rem/1 var(--numbers); }
+.buckets button:disabled { opacity: .45; cursor: default; }
+.buckets [aria-pressed="true"]:disabled { opacity: 1; background: var(--gold); border-color: var(--gold); }
+.send { display: flex; gap: 8px; }
+.send input { flex: 1; min-width: 0; height: 46px; padding-inline: 12px; border: 1px solid var(--soft); border-radius: 6px; background: #fff; }
+.chat ol { list-style: none; padding: 0; height: min(46dvh, 420px); overflow-y: auto; overflow-wrap: anywhere; }
+.chat li { padding-block: 5px; }
+.chat .mine b { color: var(--red); }
+.chat > button { width: 100%; }
+.examples { display: flex; flex-wrap: wrap; gap: 8px; }
+.examples button { background: none; border: 1px solid var(--rule); border-radius: 22px; padding-inline: 14px; font-size: .9375rem; }
+.ask dl > div { padding-block: 10px; border-top: 1px solid var(--rule); }
+.ask dt { color: var(--soft); }
+.ask dd { font-weight: 600; }
